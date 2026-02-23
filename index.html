@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lidando com js</title>
+</head>
+<body>
+    
+    <h1 onmouseover="mostraAlerta()">Passe o mouse aqui.</h1>
+    
+    <button onclick="alert('Bem mandado')">Aperte-me!</button>
+
+    <h1 id="numero">0</h1>
+    <button id="menos" onclick="subtrair()"> - </button>
+    <button id="mais" onclick="somar()"> + </button>
+    <button id="apagar" onclick="apagar()">apagar</button>
+    
+    <br><br>
+    
+    <input type="color" name="cor" id="cor" onchange="mudarCor()">
+
+    <br><br>
+
+    <input type="password" name="senha" id="senha">
+    <button id="btn-senha" onclick="mostraEscondeSenha()">Mostrar 🔓</button>
+
+    <script>
+        const caixaSenha = document.getElementById("senha")
+        const btnSenha = document.getElementById("btn-senha")
+        const cor = document.getElementById("cor")
+        const numero = document.getElementById("numero")
+        const mais = document.getElementById("mais")
+        const menos = document.getElementById("menos")
+
+        function mostraEscondeSenha() {
+            if( caixaSenha.type == "password" ){
+                caixaSenha.type = "text"
+                btnSenha.innerHTML = "Esconder 🔒"
+            } else {
+                caixaSenha.type = "password"
+                btnSenha.innerHTML = "Mostrar 🔓"
+            }
+        }
+
+        function mudarCor(){
+            console.log( cor.value )
+            document.body.style.backgroundColor = cor.value
+        }
+
+        var num = 0
+        function somar() {
+            num++
+            numero.innerHTML = num
+        }
+
+
+        function subtrair() {
+            num--
+            numero.innerHTML = num
+        }
+
+        function apagar() {
+            num = 0
+            numero.textContent = num
+        }
+
+        
+
+
+       // alert("Você foi premiado!!")
+
+        /*
+        if(confirm("Deseja receber seu prêmio?")) {
+            window.location.href="https://www.cangucuonline.com.br/noticias/cangucu/rs/geral/saiba-como-solicitar-a-carteira-de-trabalho/"
+        } else {
+            alert("Ah...que pena! 😁")
+        }
+        
+        
+        var resposta = prompt(
+            "Responda a pergunta e ganhe um prêmio:\n" + 
+            "O que é um planeta anão?"
+        )
+
+        console.log(resposta)
+
+        if(resposta == "Nanismo") {
+            if (confirm("Acertou! Deseja receber seu prêmio?? 😏")){
+                window.location.href = "https://i.pinimg.com/1200x/e2/18/86/e21886ab78f698fedfd565b81cf1a765.jpg"
+            } else {
+                alert("Ah... que pena!")
+            }
+        } else {
+            alert("Te falta repertório 🫵")
+        }
+        */
+
+        function mostraAlerta() {
+            alert("Sai de cima tchê!! 😠")
+        }
+
+    </script>
+</body>
+</html>
